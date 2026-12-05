@@ -1,158 +1,372 @@
-/* ===== BASIC SETTINGS ===== */
-/* Remove the default spacing so we control it ourselves */
+/* =====================================================
+   E-PORTFOLIO STYLESHEET — refined edition
+   Works with your existing index.html (no HTML changes needed)
+
+   COLOURS
+   Ink (deep green-black): #08201E
+   Ink, lighter:           #0E322F
+   Paper:                  #F5F6F4
+   Text:                   #12201F
+   Muted text:             #55625F
+   Teal (links):           #0B7A70
+   Mint (on dark):         #7FE0D2
+   Brass (accent):         #B8955A
+   ===================================================== */
+
+:root {
+  --ink: #08201E;
+  --ink-2: #0E322F;
+  --paper: #F5F6F4;
+  --white: #FFFFFF;
+  --text: #12201F;
+  --muted: #55625F;
+  --line: #DCE2DF;
+  --teal: #0B7A70;
+  --mint: #7FE0D2;
+  --brass: #B8955A;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* ===== COLOURS (change them here if you want) =====
-   Dark blue:  #0F172A
-   Teal:       #0D9488
-   Light grey: #F1F5F9
-   Grey text:  #475569
-*/
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;      /* so the sticky nav doesn't cover headings */
+}
 
 body {
-  font-family: 'Roboto', sans-serif;
-  background-color: #F1F5F9;
-  color: #0F172A;
-  line-height: 1.6;
-  font-size: 1.1rem;
+  font-family: 'Roboto', system-ui, sans-serif;
+  background-color: var(--paper);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 1.05rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 /* ===== NAVIGATION BAR ===== */
 nav {
-  background-color: #0F172A;
-  text-align: center;
-  padding: 14px 10px;
-  position: sticky;   /* keeps the bar at the top when you scroll */
+  position: sticky;
   top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 34px;
+  padding: 18px 16px;
+  background: rgba(8, 32, 30, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(184, 149, 90, 0.35);
 }
 
 nav a {
-  color: #FFFFFF;
+  position: relative;
+  color: #D6E2DF;
   text-decoration: none;
-  font-weight: 700;
-  margin: 0 12px;
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 4px 0;
+  transition: color 0.25s ease;
+}
+
+/* the underline that grows in on hover */
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 nav a:hover {
-  color: #5EEAD4;
+  color: #FFFFFF;
 }
 
-/* ===== HEADER (top of the page) ===== */
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ===== HEADER (the memorable part) ===== */
 header {
-  background-color: #0F172A;
   color: #FFFFFF;
-  text-align: center;
-  padding: 80px 20px;
+  text-align: left;
+  padding: clamp(90px, 16vw, 190px) max(6vw, calc((100% - 900px) / 2)) clamp(80px, 12vw, 150px);
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 0%, rgba(13, 148, 136, 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 0% 100%, rgba(184, 149, 90, 0.12), transparent 70%),
+    var(--ink);
+  animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;   /* the one entrance animation */
 }
 
 header h1 {
-  font-size: 3rem;
-  font-weight: 900;
+  font-size: clamp(3.2rem, 10vw, 7.5rem);
+  font-weight: 300;               /* light weight looks premium at large sizes */
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
 .subtitle {
-  color: #CBD5E1;
-  margin: 10px 0 24px 0;
+  color: #9FB4B0;
+  font-size: 1.15rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  margin: 28px 0 44px 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--brass);
 }
 
 /* The GitHub button */
 .button {
   display: inline-block;
-  background-color: #5EEAD4;
-  color: #0F172A;
-  padding: 10px 24px;
-  border-radius: 6px;
-  font-weight: 700;
+  color: var(--white);
+  border: 1px solid var(--brass);
+  padding: 13px 30px;
+  border-radius: 2px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
   text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .button:hover {
-  background-color: #99F6E4;
+  background-color: var(--brass);
+  color: var(--ink);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* ===== MAIN CONTENT ===== */
-/* Keeps the content in the middle, not too wide */
 main {
-  width: min(900px, 92%);
-  margin: 40px auto;
+  width: min(1000px, 90%);
+  margin: 0 auto;
+  padding: 40px 0 60px;
 }
 
-/* Each white box */
+/* Each section: title on the left, content on the right */
 section {
-  background-color: #FFFFFF;
-  padding: 32px;
-  margin-bottom: 30px;
-  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  column-gap: 56px;
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+}
+
+section:first-child {
+  border-top: none;
+}
+
+section > * {
+  grid-column: 2;
 }
 
 section h2 {
-  font-size: 2rem;
-  margin-bottom: 16px;
-  color: #0F172A;
+  grid-column: 1;
+  grid-row: 1 / span 40;          /* tall cell, so the title can stick while you scroll */
+  align-self: start;
+  position: sticky;
+  top: 100px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  padding-top: 14px;
+  border-top: 2px solid var(--brass);
+  max-width: 190px;
 }
 
 section h3 {
-  font-size: 1.4rem;
-  margin-top: 24px;
-  margin-bottom: 4px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-top: 40px;
+  margin-bottom: 2px;
+}
+
+section h3:first-of-type {
+  margin-top: 0;
 }
 
 section p {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  max-width: 68ch;                /* comfortable line length */
 }
 
-/* The small teal line under each title, e.g. "Linked to: Innovation" */
+section strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* The small line under each title, e.g. "Linked to: Innovation" */
 .topic {
-  color: #0D9488;
-  font-weight: 700;
+  color: var(--teal);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
-/* Each piece of work gets a line above it to separate it */
+/* ===== SELECTED WORK ===== */
 article {
-  border-top: 1px solid #CBD5E1;
-  padding-top: 8px;
-  margin-top: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  border-radius: 3px;
+  padding: 30px 32px 22px;
+  margin-top: 28px;
 }
 
+article:first-of-type {
+  margin-top: 0;
+}
+
+article h3 {
+  margin-top: 0;
+}
+
+/* ===== LINKS ===== */
 section a {
-  color: #0D9488;
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 122, 112, 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
 }
 
+section a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--brass);
+}
+
+/* ===== LISTS ===== */
 ul {
-  padding-left: 24px;
+  list-style: none;
+  padding-left: 0;
+}
+
+li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+li:first-child {
+  border-top: 1px solid var(--line);
 }
 
 /* ===== IMAGES ===== */
 img {
-  max-width: 100%;   /* never wider than the box */
+  display: block;
+  max-width: 100%;
   height: auto;
-  border-radius: 8px;
-  margin: 12px 0;
+  border-radius: 3px;
+  margin: 18px 0 22px;
+  box-shadow: 0 18px 40px -22px rgba(8, 32, 30, 0.45);
 }
 
 /* ===== FOOTER ===== */
 footer {
   text-align: center;
-  color: #475569;
-  padding: 20px 0 40px 0;
+  background: var(--ink);
+  color: #8FA5A1;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  padding: 36px 0;
+  border-top: 1px solid rgba(184, 149, 90, 0.35);
 }
 
-/* ===== PHONE SCREENS ===== */
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 2.2rem;
-  }
-
+/* ===== TABLET & PHONE ===== */
+@media (max-width: 800px) {
   section {
-    padding: 22px;
+    display: block;
+    padding: 56px 0;
   }
 
-  nav a {
-    display: inline-block;
-    margin: 4px 8px;
+  section h2 {
+    position: static;
+    max-width: none;
+    margin-bottom: 28px;
   }
+
+  article {
+    padding: 24px 22px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+
+  nav {
+    gap: 2px 18px;
+  }
+}
+
+/* People who prefer less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  header { animation: none; }
+  * { transition: none !important; }
+}
+
+/* ===== FACULTY LOGO ===== */
+.logo-chip {
+  display: inline-block;
+  background: var(--white);
+  padding: 10px 16px;
+  border-radius: 3px;
+  margin-bottom: 40px;
+}
+
+.logo-chip img {
+  display: block;
+  height: 52px;
+  width: auto;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ===== PASSPORT PHOTO ===== */
+.about {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+.profile-photo {
+  width: 150px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin: 0;
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--brass);
+}
+
+@media (max-width: 600px) {
+  .about { flex-direction: column; }
 }
