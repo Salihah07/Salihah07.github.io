@@ -462,7 +462,8 @@ section h3 {
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 7vw, 5rem);   
+  font-size: clamp(3.5rem, 9vw, 7rem);  
+   line-height: 1;
 }
 
 .hero img.hero-photo {
@@ -486,8 +487,8 @@ section h3 {
   }
 
   .hero img.hero-photo {
-    width: 240px;
-     max-width:100%;
+    width: 340px;
+     max-width:42%;
   }
 }
 
