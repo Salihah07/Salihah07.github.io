@@ -461,7 +461,7 @@ section h3 {
 }
 
 .hero-photo {
-  width: clamp(220px, 28vw, 330px);
+  width: clamp(150px, 18vw, 220px);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   flex-shrink: 0;
