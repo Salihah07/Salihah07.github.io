@@ -566,3 +566,22 @@ details[open] summary { margin-bottom: 18px; }
   article.work-item { grid-template-columns: 1fr; }
   .work-cover { height: 200px; }
 }
+/* ===== NO STRETCHING ===== */
+article.work-item {
+  grid-template-columns: 340px 1fr;
+  align-items: start;
+}
+
+.work-cover {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;        /* shows the whole poster */
+  background: var(--ink);     /* neutral bars if the shape doesn't match */
+  align-self: start;
+}
+
+@media (max-width: 800px) {
+  article.work-item { grid-template-columns: 1fr; }
+}
