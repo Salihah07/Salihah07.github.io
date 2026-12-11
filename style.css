@@ -331,7 +331,7 @@ footer {
   * { transition: none !important; }
 }
 
-/* ===== FACULTY LOGO ===== */
+/* ===== faculty logo===== */
 .logo-chip {
   display: inline-block;
   background: var(--white);
@@ -349,7 +349,7 @@ footer {
   box-shadow: none;
 }
 
-/* ===== PASSPORT PHOTO ===== */
+/* ===== passport photo===== */
 .about {
   display: flex;
   gap: 36px;
@@ -368,7 +368,7 @@ footer {
 @media (max-width: 600px) {
   .about { flex-direction: column; }
 }
-/* ===== PDF POPUP ===== */
+/* ===== pdf popup ===== */
 dialog {
   margin: auto;
   width: min(960px, 94vw);
@@ -427,7 +427,7 @@ dialog::backdrop {
   width: 100%;
   border: 0;
 }
-/* ===== expensive HEADINGS ===== */
+/* ===== expensive headings ===== */
 header h1,
 section h2,
 section h3 {
@@ -448,7 +448,7 @@ section h3 {
   font-size: 1.65rem;
   font-weight: 500;
 }
-/* ===== HERO: NAME + PHOTO SIDE BY SIDE ===== */
+/* =====hero:name+photo side===== */
 header {
   padding-top: clamp(50px, 8vw, 90px);
   padding-bottom: clamp(50px, 8vw, 90px);
@@ -500,13 +500,13 @@ header {
   }
 }
 
-/* ===== PROFILE LINKS ===== */
+/* =====profile links ===== */
 .hero-links {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
 }
-/* ===== SELECTED WORK: VISUAL CARDS ===== */
+/* ===== selected work:visual cards ===== */
 article.work-item {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -567,3 +567,27 @@ details[open] summary { margin-bottom: 18px; }
   .work-cover { height: 200px; }
 }
 
+/* ===== same picture saiz (4:5) ===== */
+article.work-item {
+  grid-template-columns: 260px 1fr;
+  align-items: start;
+}
+
+.work-cover {
+  width: 260px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  align-self: start;
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  article.work-item { grid-template-columns: 1fr; }
+  .work-cover {
+    width: 100%;
+    max-width: 300px;
+  }
+}
