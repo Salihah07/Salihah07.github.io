@@ -1,7 +1,4 @@
 /* =====================================================
-   E-PORTFOLIO STYLESHEET — refined edition
-   Works with your existing index.html (no HTML changes needed)
-
    COLOURS
    Ink (deep green-black): #08201E
    Ink, lighter:           #0E322F
@@ -34,7 +31,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 70px;      /* so the sticky nav doesn't cover headings */
+  scroll-padding-top: 70px;      /*  the sticky nav doesn't cover headings */
 }
 
 body {
@@ -106,7 +103,7 @@ nav a:hover::after {
   transform: scaleX(1);
 }
 
-/* ===== HEADER (the memorable part) ===== */
+/* ===== HEADER  ===== */
 header {
   color: #FFFFFF;
   text-align: left;
@@ -120,7 +117,7 @@ header {
 
 header h1 {
   font-size: clamp(3.2rem, 10vw, 7.5rem);
-  font-weight: 300;               /* light weight looks premium at large sizes */
+  font-weight: 300;              
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
@@ -135,7 +132,7 @@ header h1 {
   border-left: 2px solid var(--brass);
 }
 
-/* The GitHub button */
+/* GitHub button */
 .button {
   display: inline-block;
   color: var(--white);
@@ -166,7 +163,7 @@ main {
   padding: 40px 0 60px;
 }
 
-/* Each section: title on the left, content on the right */
+/* section */
 section {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr);
@@ -185,7 +182,7 @@ section > * {
 
 section h2 {
   grid-column: 1;
-  grid-row: 1 / span 40;          /* tall cell, so the title can stick while you scroll */
+  grid-row: 1 / span 40;          /*  title can stick while i scroll */
   align-self: start;
   position: sticky;
   top: 100px;
@@ -213,7 +210,7 @@ section h3:first-of-type {
 
 section p {
   margin-bottom: 12px;
-  max-width: 68ch;                /* comfortable line length */
+  max-width: 68ch;                
 }
 
 section strong {
@@ -221,7 +218,7 @@ section strong {
   color: var(--ink);
 }
 
-/* The small line under each title, e.g. "Linked to: Innovation" */
+/* The small line under each title */
 .topic {
   color: var(--teal);
   font-size: 0.92rem;
@@ -369,4 +366,64 @@ footer {
 
 @media (max-width: 600px) {
   .about { flex-direction: column; }
+}
+/* ===== PDF POPUP ===== */
+dialog {
+  margin: auto;
+  width: min(960px, 94vw);
+  height: 88vh;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  background: rgba(8, 32, 30, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.pdf-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--ink);
+}
+
+.pdf-bar a {
+  color: #D6E2DF;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.pdf-bar a:hover {
+  color: var(--mint);
+}
+
+.pdf-close {
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.pdf-close:hover {
+  color: var(--brass);
+}
+
+#pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
 }
