@@ -499,3 +499,9 @@ header {
     max-width: 100%;
   }
 }
+/* ===== PROFILE LINKS ===== */
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
