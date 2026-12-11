@@ -449,6 +449,15 @@ section h3 {
   font-weight: 500;
 }
 /* ===== HERO: NAME + PHOTO SIDE BY SIDE ===== */
+header {
+  padding-top: clamp(50px, 8vw, 90px);
+  padding-bottom: clamp(50px, 8vw, 90px);
+}
+
+.logo-chip {
+  margin-bottom: 28px;
+}
+
 .hero {
   display: flex;
   align-items: center;
@@ -462,14 +471,14 @@ section h3 {
 }
 
 .hero h1 {
-  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-size: clamp(3rem, 7vw, 5.5rem);
   line-height: 1;
 }
 
 .hero img.hero-photo {
   flex: 0 0 auto;
-  width: 360px !important;            /* bigger photo on computer */
-  max-width: 42% !important;
+  width: 280px;
+  max-width: 36%;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -486,7 +495,7 @@ section h3 {
   }
 
   .hero img.hero-photo {
-    width: 240px;          /* phone size*/
+    width: 240px;
     max-width: 100%;
   }
 }
