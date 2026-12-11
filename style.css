@@ -468,8 +468,8 @@ section h3 {
 
 .hero img.hero-photo {
   flex: 0 0 auto;
-  width: 400px !important;            /* bigger photo on computer */
-  max-width: 45% !important;
+  width: 360px !important;            /* bigger photo on computer */
+  max-width: 42% !important;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
