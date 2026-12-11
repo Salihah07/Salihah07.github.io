@@ -422,6 +422,11 @@ dialog::backdrop {
 .pdf-close:hover {
   color: var(--brass);
 }
+#pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+}
 /* ===== expensive HEADINGS ===== */
 header h1,
 section h2,
@@ -451,8 +456,8 @@ section h3 {
   gap: 48px;
 }
 
-.hero-text {
-  flex: 1;
+.hero .hero-text {
+  flex: 1 1 0;
   min-width: 0;
 }
 
@@ -460,8 +465,11 @@ section h3 {
   font-size: clamp(2.8rem, 7vw, 5rem);   
 }
 
-.hero-photo {
-  width: clamp(150px, 18vw, 220px);
+.hero img.hero-photo {
+   flex: 0 0 auto;
+   width: 220px;
+   max-width: 35%;
+   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   flex-shrink: 0;
@@ -477,12 +485,9 @@ section h3 {
     gap: 36px;
   }
 
-  .hero-photo {
-    width: min(100%, 300px);
+  .hero img.hero-photo {
+    width: 240px;
+     max-width:100%;
   }
 }
-#pdf-frame {
-  flex: 1;
-  width: 100%;
-  border: 0;
-}
+
