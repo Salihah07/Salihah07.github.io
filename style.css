@@ -566,8 +566,9 @@ details[open] summary { margin-bottom: 18px; }
   article.work-item { grid-template-columns: 1fr; }
   .work-cover { height: 200px; }
 }
-/* ===== picture+title on top,details open below ===== */
+/* ===== under description,text open ===== */
 article.work-item {
+  position: relative;
   display: grid;
   grid-template-columns: 260px 1fr;
   align-items: start;
@@ -587,13 +588,47 @@ article.work-item .work-content {
   align-self: center;
 }
 
-article.work-item details {
-  grid-column: 1 / -1;
-  padding: 0 34px 30px;
+.toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-article.work-item details summary {
-  margin-top: 24px;
+.view-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 9px 22px;
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.view-btn:hover,
+.toggle:checked ~ .work-content .view-btn {
+  background: var(--brass);
+}
+
+.toggle:focus-visible ~ .work-content .view-btn {
+  outline: 2px solid var(--brass);
+  outline-offset: 4px;
+}
+
+.work-details {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 26px 34px 30px;
+  border-top: 1px solid var(--line);
+}
+
+.toggle:checked ~ .work-details {
+  display: block;
+}
+
+article.work-item .work-details p {
+  max-width: none;      /* text runs left to right across the whole card */
 }
 
 @media (max-width: 800px) {
