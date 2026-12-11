@@ -57,11 +57,11 @@
 
       <h3>1. Foundations</h3>
       <p class="topic">Computing concepts and digital tools</p>
-      <p>Write what you learned about computing concepts and tools such as GitHub.</p>
+      <p>Write what learned about computing concepts and tools such as GitHub.</p>
 
       <h3>2. Landscape</h3>
       <p class="topic">Data engineering and the data landscape</p>
-      <p>Write what data engineering is, in your own words.</p>
+      <p>Write what data engineering is, in  own words.</p>
 
       <h3>3. Ecosystem</h3>
       <p class="topic">Industry roles, components and collaboration</p>
@@ -77,11 +77,11 @@
 
       <h3>6. Innovation</h3>
       <p class="topic">Emerging areas and design thinking</p>
-      <p>Write about new areas in data and how design thinking helped you.</p>
+      <p>Write about new areas in data and how design thinking helped .</p>
     </section>
 
-    <!-- ===== SELECTED WORK / ARTIFACTS ===== -->
-    <!-- One <article> for each piece of work. Copy and paste an article to add more. -->
+    <!-- =====  ARTIFACTS ===== -->
+    <!-- One  for each piece of work. -->
     <section id="work">
       <h2>Selected Work</h2>
 
@@ -101,7 +101,7 @@
         <p>Dr Zahari Othman is the Director,Center for Teaching and Thinking &amp; Innovation (CenT-TI),gave an industry talk on Creative Thinking. It was held at N28,BK1 on 3rd November 2026.The talk was about how different types of thinking work and how we can use them to solve problems and come up with new ideas. It covered cognition and metacognition, critical thinking, creative thinking, and mathematical and scientific thinking.</p>
         <p><strong>What I learned:</strong> Write the main things you learned.</p>
         <!-- pdf at artifacts folder -->
-        <p><a href="artifacts/S03-G2.pdf">View my industry talk report (PDF)</a></p>
+        <p><a class="pdf-link" href="artifacts/S03-G2.pdf">View my industry talk report (PDF)</a></p>
       </article>
 
       <article>
@@ -148,6 +148,32 @@
   <footer>
     <p>&copy; 2026 Nur Salihah</p>
   </footer>
+  <!-- pop out(pdf) == -->
+<dialog id="pdf-modal">
+  <div class="pdf-bar">
+    <a id="pdf-newtab" href="#" target="_blank">Open in new tab</a>
+    <button class="pdf-close" aria-label="Close">&times;</button>
+  </div>
+  <iframe id="pdf-frame" title="PDF viewer"></iframe>
+</dialog>
 
+<script>
+  const modal = document.getElementById('pdf-modal');
+  const frame = document.getElementById('pdf-frame');
+  const newTab = document.getElementById('pdf-newtab');
+
+  document.querySelectorAll('.pdf-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();            // stop from leaving the page
+      frame.src = link.href;
+      newTab.href = link.href;
+      modal.showModal();
+    });
+  });
+
+  document.querySelector('.pdf-close').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); }); // click outside to close
+  modal.addEventListener('close', () => { frame.src = ''; });
+</script>
 </body>
 </html>
