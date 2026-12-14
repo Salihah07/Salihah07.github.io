@@ -95,11 +95,20 @@
           <h2>Selected Work</h2>
 
           <article class="work-item">
-            <img class="work-cover" src="images/industrytalk1.jpg" alt="Industry Talk with Dr Zahari Othman">
+            <img class="work-cover" src="images/industrytalk1.jpg" alt="Industry Talk 1 with Dr Zahari Othman">
             <div class="work-content">
-              <h3>Industry Talk</h3>
+              <h3>Industry Talk 1</h3>
               <p class="work-intro">Creative Thinking with Dr Zahari Othman (CenT-TI). 3 November 2026.</p>
-              <button type="button" class="view-btn" data-work="industry-talk">View details</button>
+              <button type="button" class="view-btn" data-work="industry-talk-1">View details</button>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <img class="work-cover" src="images/industrytalk2.jpg" alt="Industry Talk 2">
+            <div class="work-content">
+              <h3>Industry Talk 2</h3>
+              <p class="work-intro">Add speaker, topic, and date for your second industry talk.</p>
+              <button type="button" class="view-btn" data-work="industry-talk-2">View details</button>
             </div>
           </article>
 
@@ -166,19 +175,19 @@
       <div class="subpage-main container">
         <div class="subpage-layout">
           <div class="subpage-body">
-            <div class="subpage-block">
+            <div class="subpage-block" id="sp-overview-block">
               <h2>Overview</h2>
               <p id="sp-overview"></p>
             </div>
 
-            <div class="subpage-block">
+            <div class="subpage-block" id="sp-reflection-block">
               <h2>Reflection</h2>
               <p id="sp-reflection"></p>
             </div>
 
-            <div class="subpage-block">
-              <h2>What I Would Do Differently</h2>
-              <p id="sp-improvement"></p>
+            <div class="subpage-block" id="sp-photos-block" hidden>
+              <h2>Event Photos</h2>
+              <div class="subpage-gallery" id="sp-photos"></div>
             </div>
           </div>
 
@@ -222,13 +231,14 @@
   <script>
     const WORK_ITEMS = [
       {
-        id: 'industry-talk',
-        title: 'Industry Talk',
+        id: 'industry-talk-1',
+        showReflection: false,
+        title: 'Industry Talk 1',
         subtitle: 'Creative Thinking with Dr Zahari Othman (CenT-TI) — 3 November 2026',
         cover: 'images/industrytalk1.jpg',
-        overview: 'Dr Zahari Othman, Director of the Center for Teaching and Thinking & Innovation (CenT-TI), gave an industry talk on Creative Thinking at N28, BK1. The talk explored how different modes of thinking work and how we can apply them to solve problems and generate new ideas.',
-        reflection: 'The industry talk helped me understand metacognition and cognition, concepts I had heard before but had not deeply examined. I decided to become a more strategic learner by organising my thinking, decision making and evidence seeking to reach my goals. This connects to using GitHub for the first time, where learning to commit and push took steady, step-by-step problem solving.',
-        improvement: 'If I wrote a report again, I would include a concrete example showing how I applied metacognition to overcome a specific technical or study bottleneck.',
+        overview: 'Dr Zahari Othman, Director of the Center for Teaching and Thinking & Innovation (CenT-TI), gave an industry talk on Creative Thinking at N28, BK1. The talk was about how different types of thinking work and how we can use them to solve problems and come up with new ideas.',
+        reflection: 'The industry talk helped me understand metacognition and cognition, which I had heard of but never really knew the meaning of. I decided to become a more strategic learner by organising my thinking, decision making and evidence seeking to reach my goals. This connects to when I used GitHub for the first time, where I had to learn how to commit and push, and I solved it slowly step by step. If I did a report again, I would add an example of how I used metacognition to solve a problem.',
+        photos: [],
         meta: [
           { label: 'Speaker', value: 'Dr Zahari Othman (CenT-TI)' },
           { label: 'Date', value: '3 November 2026' },
@@ -237,17 +247,36 @@
         ],
         artifactDesc: 'Read or download the report written for this industry talk.',
         actions: [
-          { label: 'Preview Report (PDF)', href: 'artifacts/S03-G2.pdf', isPdf: true }
+          { label: 'View my industry talk report (PDF)', href: 'artifacts/S03-G2.pdf', isPdf: true }
         ]
       },
       {
+        id: 'industry-talk-2',
+        showReflection: true,
+        title: 'Industry Talk 2',
+        subtitle: 'Add speaker, topic, and date for your second industry talk',
+        cover: 'images/industrytalk2.jpg',
+        overview: 'Add a summary of what the second industry talk covered and any key points from the session.',
+        reflection: '',
+        photos: [],
+        meta: [
+          { label: 'Speaker', value: 'Add speaker name' },
+          { label: 'Date', value: 'Add talk date' },
+          { label: 'Venue', value: 'Add venue' },
+          { label: 'Focus', value: 'Add talk topic' }
+        ],
+        artifactDesc: 'Read or download the report written for this industry talk.',
+        actions: []
+      },
+      {
         id: 'lifecycle-video',
+        showReflection: true,
         title: 'Data Engineering Lifecycle Video',
         subtitle: 'Case Study: Malaysia KKM COVID-19 Open Data Across 5 Stages',
         cover: 'images/videodatalifecycle.jpg',
-        overview: 'This video presents a case study on how Malaysia’s Ministry of Health (KKM) manages COVID-19 open data across the five stages of the data engineering lifecycle—generation, storage, ingestion, transformation and serving—while safeguarding patient privacy.',
-        reflection: 'For this video, I helped edit the slides and recording to explain the data engineering lifecycle. I used Google Vids for the first time; although unfamiliar at the start, it became straightforward once I learned its workflow. Creating the video clarified how storage, transformation and serving connect into a reliable pipeline.',
-        improvement: 'If I revised the video, I would trace a single sample record step by step through every stage so the lifecycle flow is even easier for viewers to follow.',
+        overview: 'The video presents a case study on how Malaysia's Ministry of Health (KKM) manages COVID-19 open data across the five stages of the data engineering lifecycle—generation, storage, ingestion, transformation and serving.',
+        reflection: 'For this video, I helped edit the slides and the recording to explain the data engineering lifecycle. I used Google Vids for the first time, although I did not know how to use it at the start, I found it easy once I learned more about it. Making the video helped me understand how storage, serving and transformation connect. This shows that I can explain how the stages of the lifecycle work together and that I know how to use Google Vids to present my ideas. If I revised the video, I would add a simple example that follows one piece of data through each stage, so the explanation is easier to follow.',
+        photos: [],
         meta: [
           { label: 'Case Study', value: 'KKM COVID-19 Open Data' },
           { label: 'Stages Covered', value: 'Generation to Serving' },
@@ -261,30 +290,32 @@
       },
       {
         id: 'figma-prototype',
+        showReflection: true,
         title: 'Design Thinking and Figma',
         subtitle: 'Interactive Prototype & User-Centred Design',
         cover: 'images/project-screenshot.png',
-        overview: 'Add what your design thinking project and Figma prototype are about here.',
-        reflection: 'Add your reflection on your contribution and what you learned from designing the prototype.',
-        improvement: 'Add what you would test, refine, or improve in the next design iteration.',
+        overview: 'Explain what made.',
+        reflection: 'Explain what i did. Explain what learned.',
+        photos: [],
         meta: [
           { label: 'Deliverable', value: 'Figma Prototype' },
           { label: 'Approach', value: 'Design Thinking' },
           { label: 'Course', value: 'SCST1133, UTM' }
         ],
-        artifactDesc: 'Link your interactive Figma prototype here when ready.',
+        artifactDesc: 'Add Figma link here when ready.',
         actions: [
-          { label: 'Open Figma Prototype', href: '#', isPdf: false }
+          { label: 'Add Figma link here', href: '#', isPdf: false }
         ]
       },
       {
         id: 'industry-visit',
+        showReflection: true,
         title: 'Industry Visit',
-        subtitle: 'Field Observation & Real-World Data Operations',
+        subtitle: 'Where i went and when.',
         cover: 'images/industry-visit.jpg',
-        overview: 'Add the organisation you visited, the date, and what operations or systems you observed.',
-        reflection: 'Add what stood out to you during the visit and how it connects to data engineering.',
-        improvement: 'Add any questions you wish you had asked or aspects you would explore further.',
+        overview: 'Where i went and when.',
+        reflection: 'Write what i saw and what i learned.',
+        photos: [],
         meta: [
           { label: 'Organisation', value: 'Add organisation name' },
           { label: 'Date', value: 'Add visit date' },
@@ -297,6 +328,9 @@
 
     const portfolioView = document.getElementById('portfolio-view');
     const subpageView = document.getElementById('subpage-view');
+    const reflectionBlock = document.getElementById('sp-reflection-block');
+    const photosBlock = document.getElementById('sp-photos-block');
+    const photosContainer = document.getElementById('sp-photos');
     const backBtn = document.getElementById('back-to-portfolio');
     const prevBtn = document.getElementById('prev-work-btn');
     const nextBtn = document.getElementById('next-work-btn');
@@ -321,8 +355,29 @@
       document.getElementById('sp-title').textContent = item.title;
       document.getElementById('sp-subtitle').textContent = item.subtitle;
       document.getElementById('sp-overview').textContent = item.overview;
-      document.getElementById('sp-reflection').textContent = item.reflection;
-      document.getElementById('sp-improvement').textContent = item.improvement;
+
+      if (item.showReflection && item.reflection.trim()) {
+        reflectionBlock.hidden = false;
+        document.getElementById('sp-reflection').textContent = item.reflection;
+      } else {
+        reflectionBlock.hidden = true;
+        document.getElementById('sp-reflection').textContent = '';
+      }
+
+      if (Array.isArray(item.photos) && item.photos.length) {
+        photosBlock.hidden = false;
+        photosContainer.innerHTML = item.photos
+          .map(p => `
+            <figure class="gallery-item">
+              <img src="${p.src}" alt="${p.caption || item.title}">
+              ${p.caption ? `<figcaption>${p.caption}</figcaption>` : ''}
+            </figure>
+          `)
+          .join('');
+      } else {
+        photosBlock.hidden = true;
+        photosContainer.innerHTML = '';
+      }
 
       const coverEl = document.getElementById('sp-cover');
       coverEl.src = item.cover;
