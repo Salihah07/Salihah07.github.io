@@ -238,7 +238,7 @@ section h3 {
 }
 
 /* ===== MAIN CONTENT ===== */
-main {
+.container {
   width: min(1000px, 90%);
   margin: 0 auto;
   padding: 40px 0 60px;
