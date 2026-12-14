@@ -12,6 +12,34 @@
 
   <!-- External Stylesheet -->
   <link rel="stylesheet" href="style.css">
+  
+  <!--auto follow picture -->
+  <style>
+  .subpage-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .subpage-gallery .gallery-item {
+    margin: 0;
+  }
+  .subpage-gallery .gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .subpage-cover,
+  #sp-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+</style>
 </head>
 <body>
 
