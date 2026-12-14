@@ -207,7 +207,7 @@ header {
   }
 }
 
-/* ===== TYPOGRAPHY FOR HEADINGS ===== */
+/* ===== HEADINGS ===== */
 header h1,
 section h2,
 section h3,
@@ -382,7 +382,7 @@ article.work-item img.work-cover {
   cursor: not-allowed;
 }
 
-/* ===== SUB-PAGE VIEW (OPTION 2) ===== */
+/* ===== subpage view ===== */
 .subpage-banner {
   color: var(--white);
   padding: clamp(48px, 7vw, 76px) 0;
@@ -567,7 +567,7 @@ article.work-item img.work-cover {
   border-top: 1px solid var(--line);
 }
 
-/* ===== LINKS & LISTS ===== */
+/* ===== links and list ===== */
 section a {
   color: var(--teal);
   text-decoration: underline;
@@ -603,7 +603,7 @@ img {
   border-radius: 3px;
 }
 
-/* ===== PDF POPUP ===== */
+/* ===== PDFpopup ===== */
 dialog {
   margin: auto;
   width: min(960px, 94vw);
@@ -675,7 +675,7 @@ footer {
   border-top: 1px solid rgba(184, 149, 90, 0.35);
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== responsive ===== */
 @media (max-width: 860px) {
   .subpage-layout {
     grid-template-columns: 1fr;
@@ -738,4 +738,32 @@ footer {
   * {
     transition: none !important;
   }
+}
+/* ===== photos for subpage ===== */
+.subpage-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.gallery-item {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.gallery-item figcaption {
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
 }
