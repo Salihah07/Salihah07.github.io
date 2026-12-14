@@ -6,206 +6,410 @@
   <title>Nur Salihah | SCST1133 E-Portfolio</title>
 
   <!-- Google Fonts: Cormorant Garamond (headings) + Roboto (body) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Link to our CSS file -->
+  <!-- External Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- ===== NAVIGATION BAR ===== -->
-
   <nav>
-    <a href="#home">Home</a>
-    <a href="#journey">Learning Journey</a>
-    <a href="#work">Selected Work</a>
-    <a href="#summary">Course Summary</a>
-    <a href="#sources">Sources</a>
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#journey" data-nav="journey">Learning Journey</a>
+    <a href="#work" data-nav="work">Selected Work</a>
+    <a href="#summary" data-nav="summary">Course Summary</a>
+    <a href="#sources" data-nav="sources">Sources</a>
   </nav>
 
-  <!-- ===== HOME / PROFESSIONAL PROFILE ===== -->
-      <header id="home">
-    <div class="logo-chip">
-      <img src="images/Faculty-of-Computing.jpg" alt="Faculty of Computing, UTM" width="267" height="88">
-    </div>
-    <div class="hero">
-      <div class="hero-text">
-    <h1>Nur Salihah</h1>
-    <p class="subtitle">SCST1133 Data Engineering E-Portfolio</p>
-        <div class="hero-links">
-    <a class="button" href="https://github.com/Salihah07" target="_blank" rel="noopener">My GitHub Profile</a>
-    <a class="button" href="https://www.linkedin.com/in/nur-salihah-a44711443/" target="_blank" rel="noopener">My LinkedIn</a>
-      </div>      
+  <!-- ===== MAIN PORTFOLIO VIEW ===== -->
+  <div id="portfolio-view">
+
+    <!-- ===== HOME / PROFESSIONAL PROFILE ===== -->
+    <header id="home">
+      <div class="logo-chip">
+        <img src="images/Faculty-of-Computing.jpg" alt="Faculty of Computing, UTM" width="267" height="88">
       </div>
-      <img class="hero-photo" src="images/faculty.jpeg" alt="" >
-    </div>
-  </header>
-
-  <main>
-
-       <section>
-      <h2>About me</h2>
-      <div class="about">
-        <img class="profile-photo" src="images/profile.jpeg" alt="Photo of Nur Salihah">
-        <p>
-          Hi! I'm <strong>Nur Salihah</strong>, a Computer Science student specialising in
-          <strong>Data Engineering</strong> at Universiti Teknologi Malaysia (UTM).
-          I am passionate about database management, data processing and building reliable software solutions.
-        </p>
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Nur Salihah</h1>
+          <p class="subtitle">SCST1133 Data Engineering E-Portfolio</p>
+          <div class="hero-links">
+            <a class="button" href="https://github.com/Salihah07" target="_blank" rel="noopener">My GitHub Profile</a>
+            <a class="button" href="https://www.linkedin.com/in/nur-salihah-a44711443/" target="_blank" rel="noopener">My LinkedIn</a>
+          </div>
+        </div>
+        <img class="hero-photo" src="images/faculty.jpeg" alt="Faculty of Computing, UTM">
       </div>
-    </section>
+    </header>
 
-    <!-- ===== LEARNING JOURNEY ===== -->
-    
-    <section id="journey">
-      <h2>Learning Journey</h2>
+    <main>
 
-      <h3>1. Foundations</h3>
-      <p class="topic">Computing concepts and digital tools</p>
-      <p>I learned how to use GitHub, including how to create repositories and how to commit and push my work. It was confusing at first, but I solved it slowly step by step and now I use it to publish this portfolio.</p>
+      <!-- ===== ABOUT ME ===== -->
+      <section>
+        <h2>About me</h2>
+        <div class="about">
+          <img class="profile-photo" src="images/profile.jpeg" alt="Photo of Nur Salihah">
+          <p>
+            Hi! I'm <strong>Nur Salihah</strong>, a Computer Science student specialising in
+            <strong>Data Engineering</strong> at Universiti Teknologi Malaysia (UTM).
+            I am passionate about database management, data processing and building reliable software solutions.
+          </p>
+        </div>
+      </section>
 
-      <h3>2. Landscape</h3>
-      <p class="topic">Data engineering and the data landscape</p>
-      <p>I learned that data engineering is about turning raw data into high quality data that people can trust and use. Raw data is often messy so it needs to be collected, cleaned and prepared before it becomes useful.</p>
+      <!-- ===== LEARNING JOURNEY ===== -->
+      <section id="journey">
+        <h2>Learning Journey</h2>
 
-      <h3>3. Ecosystem</h3>
-      <p class="topic">Industry roles, components and collaboration</p>
-      <p>I learned that data work involves different roles such as data engineers, data analysts and data scientists, and that they depend on each other. Data engineers prepare and deliver reliable data, so that analysts and scientists can use it to find insights and support decisions.</p>
+        <h3>1. Foundations</h3>
+        <p class="topic">Computing concepts and digital tools</p>
+        <p>I learned how to use GitHub, including how to create repositories and how to commit and push my work. It was confusing at first, but I solved it slowly step by step and now I use it to publish this portfolio.</p>
 
-      <h3>4. Lifecycle</h3>
-      <p class="topic">Data acquisition and engineering workflow</p>
-      <p>I learned that data moves through stages from generation to storage, ingestion, transformation and serving. In our lifecycle video, we explained how this works using Malaysia's COVID-19 open data, and I understood how storage, transformation and serving connect because each stage depends on the one before it.</p>
+        <h3>2. Landscape</h3>
+        <p class="topic">Data engineering and the data landscape</p>
+        <p>I learned that data engineering is about turning raw data into high quality data that people can trust and use. Raw data is often messy so it needs to be collected, cleaned and prepared before it becomes useful.</p>
 
-      <h3>5. Responsibility</h3>
-      <p class="topic">Management, governance and ethics</p>
-      <p>I learned that working with data comes with responsibility. Data must be accurate, kept private and used fairly. In our lifecycle video, the COVID-19 data from hospitals and labs was aggregated by state and district and protected for patient privacy before it was published openly on GitHub and the KKMNOW dashboard. This showed me that open data can only be shared safely when people's personal information is protected at every stage.</p>
+        <h3>3. Ecosystem</h3>
+        <p class="topic">Industry roles, components and collaboration</p>
+        <p>I learned that data work involves different roles such as data engineers, data analysts and data scientists, and that they depend on each other. Data engineers prepare and deliver reliable data, so that analysts and scientists can use it to find insights and support decisions.</p>
 
-      <h3>6. Innovation</h3>
-      <p class="topic">Emerging areas and design thinking</p>
-      <p>Write about new areas in data and how design thinking helped .</p>
-    </section>
+        <h3>4. Lifecycle</h3>
+        <p class="topic">Data acquisition and engineering workflow</p>
+        <p>I learned that data moves through stages from generation to storage, ingestion, transformation and serving. In our lifecycle video, we explained how this works using Malaysia's COVID-19 open data, and I understood how storage, transformation and serving connect because each stage depends on the one before it.</p>
 
-    <!-- =====  ARTIFACTS ===== -->
-    <!-- One  for each piece of work. -->
-    <section id="work">
-  <h2>Selected Work</h2>
+        <h3>5. Responsibility</h3>
+        <p class="topic">Management, governance and ethics</p>
+        <p>I learned that working with data comes with responsibility. Data must be accurate, kept private and used fairly. In our lifecycle video, the COVID-19 data from hospitals and labs was aggregated by state and district and protected for patient privacy before it was published openly on GitHub and the KKMNOW dashboard. This showed me that open data can only be shared safely when people's personal information is protected at every stage.</p>
 
-  <article class="work-item">
-    <input type="checkbox" id="t1" class="toggle">
-    <img class="work-cover" src="images/industrytalk1.jpg" alt="">
-    <div class="work-content">
-      <h3>Industry Talk</h3>
-      <p class="work-intro">Creative Thinking with Dr Zahari Othman,(CenT-TI). 3 November 2026.</p>
-      <label for ="t1" class="view-btn">View details</label>
-    </div>
-    
-      <div class = "work-details">
-        <p>Dr Zahari Othman, Director of the Center for Teaching and Thinking &amp; Innovation (CenT-TI), gave an industry talk on Creative Thinking at N28, BK1. The talk was about how different types of thinking work and how we can use them to solve problems and come up with new ideas.</p>
-        <p><strong>Reflection:</strong> The industry talk helped me understand metacognition and cognition, which I had heard of but never really knew the meaning of. I decided to become a more strategic learner by organising my thinking, decision making and evidence seeking to reach my goals. This connects to when I used GitHub for the first time, where I had to learn how to commit and push, and I solved it slowly step by step. If I did a report again, I would add an example of how I used metacognition to solve a problem.</p>
-        <p><a class="pdf-link" href="artifacts/S03-G2.pdf">View my industry talk report (PDF)</a></p>
+        <h3>6. Innovation</h3>
+        <p class="topic">Emerging areas and design thinking</p>
+        <p>Write about new areas in data and how design thinking helped.</p>
+      </section>
+
+      <!-- ===== SELECTED WORK ===== -->
+      <section id="work">
+        <h2>Selected Work</h2>
+
+        <article class="work-item">
+          <img class="work-cover" src="images/industrytalk1.jpg" alt="Industry Talk with Dr Zahari Othman">
+          <div class="work-content">
+            <h3>Industry Talk</h3>
+            <p class="work-intro">Creative Thinking with Dr Zahari Othman (CenT-TI). 3 November 2026.</p>
+            <button type="button" class="view-btn" data-work="industry-talk">View details</button>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <img class="work-cover" src="images/videodatalifecycle.jpg" alt="Data Engineering Lifecycle Video">
+          <div class="work-content">
+            <h3>Data Engineering Lifecycle Video</h3>
+            <p class="work-intro">The video presents a case study on how Malaysia's Ministry of Health (KKM) manages COVID-19 open data across the five stages of the data engineering lifecycle—generation, storage, ingestion, transformation and serving.</p>
+            <button type="button" class="view-btn" data-work="lifecycle-video">View details</button>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <img class="work-cover" src="images/project-screenshot.png" alt="Design Thinking and Figma prototype">
+          <div class="work-content">
+            <h3>Design Thinking and Figma</h3>
+            <p class="work-intro">My Figma prototype.</p>
+            <button type="button" class="view-btn" data-work="figma-prototype">View details</button>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <img class="work-cover" src="images/industry-visit.jpg" alt="Industry Visit">
+          <div class="work-content">
+            <h3>Industry Visit</h3>
+            <p class="work-intro">Where I went and when.</p>
+            <button type="button" class="view-btn" data-work="industry-visit">View details</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== COURSE LEARNING SUMMARY ===== -->
+      <section id="summary">
+        <h2>Course Learning Summary</h2>
+        <h3>What I learned</h3>
+        <p>Write about the biggest things you learned in this course.</p>
+        <h3>What I would improve</h3>
+        <p>Write what I would do differently next time.</p>
+      </section>
+
+      <!-- ===== SOURCES AND ACKNOWLEDGEMENTS ===== -->
+      <section id="sources">
+        <h2>Sources and Acknowledgements</h2>
+        <ul>
+          <li>Course materials: SCST1133 Data Engineering Ecosystem, UTM</li>
+          <li>Tools used: GitHub Pages, Figma (add any others, including AI tools)</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== SUB-PAGE DETAIL VIEW (OPTION 2) ===== -->
+  <div id="subpage-view" hidden>
+    <div class="subpage-banner">
+      <div class="subpage-inner">
+        <button type="button" class="back-btn" id="back-to-portfolio">&larr; Back to Portfolio</button>
+        <p class="subpage-kicker" id="sp-kicker">Selected Work &bull; SCST1133</p>
+        <h1 id="sp-title">Work Title</h1>
+        <p class="subpage-subtitle" id="sp-subtitle"></p>
       </div>
-  </article>
-      
-       <article class="work-item">
-        <input type="checkbox" id="t2" class="toggle">  
-    <img class="work-cover" src="images/videodatalifecycle.jpg" alt="">
-    <div class="work-content">
-      <h3>Data Engineering Lifecycle Video</h3>
-      <p class="work-intro">The video presents a case study on how Malaysia's Ministry of Health (KKM) manages COVID-19 open data across the five stages of the data engineering lifecycle—generation, storage, ingestion, transformation and serving.</p>
-       <label for ="t2" class="view-btn">View details</label>
-    </div>
-           <div class = "work-details">
-        <summary>View details</summary>
-        <p><strong>Reflection:</strong>For this video, I helped edit the slides and the recording to explain the data engineering lifecycle. I used Google Vids for the first time, although I did not know how to use it at the start, I found it easy once I learned more about it. Making the video helped me understand how storage, serving and transformation connect. This shows that I can explain how the stages of the lifecycle work together and that I know how to use Google Vids to present my ideas. If I revised the video, I would add a simple example that follows one piece of data through each stage, so the explanation is easier to follow.</p>
-        <p><a href="https://youtu.be/Uq_rxi4bIjA?si=2Z99cj96fUZrN89M" target="_blank" rel="noopener">Watch on YouTube</a></p>
-    </div>
-  </article>
-
-  <article class="work-item">
-      <input type="checkbox" id="t3" class="toggle"> 
-    <img class="work-cover" src="images/project-screenshot.png" alt="">
-    <div class="work-content">
-      <h3>Design Thinking and Figma</h3>
-      <p class="work-intro">My Figma prototype.</p>
-        <label for ="t3" class="view-btn">View details</label>
     </div>
 
-    <div class = "work-details">
-        <summary>View details</summary>
-        <p><strong>What it is:</strong> Explain what  made.</p>
-        <p><strong>My contribution:</strong> Explain what i  did.</p>
-        <p><strong>What I learned:</strong> Explain what learned.</p>
-        <p><a href="#" target="_blank" rel="noopener">Add  Figma link here</a></p>
-    </div>
-  </article>
+    <main class="subpage-main">
+      <div class="subpage-layout">
+        <div class="subpage-body">
+          <div class="subpage-block">
+            <h2>Overview</h2>
+            <p id="sp-overview"></p>
+          </div>
 
-  <article class="work-item">
-     <input type="checkbox" id="t4" class="toggle"> 
-    <img class="work-cover" src="images/industry-visit.jpg" alt="">
-    <div class="work-content">
-      <h3>Industry Visit</h3>
-      <p class="work-intro">Where i went and when.</p>
-        <label for ="t4" class="view-btn">View details</label>
-    </div>
+          <div class="subpage-block">
+            <h2>Reflection</h2>
+            <p id="sp-reflection"></p>
+          </div>
 
-     <div class = "work-details">
-        <summary>View details</summary>
-        <p>Write what i saw and what i learned.</p>
-    </div>
-  </article>
-</section>
- 
-    <!-- ===== COURSE LEARNING SUMMARY ===== -->
-    <section id="summary">
-      <h2>Course Learning Summary</h2>
-      <h3>What I learned</h3>
-      <p>Write about the biggest things you learned in this course.</p>
-      <h3>What I would improve</h3>
-      <p>Write what I would do differently next time.</p>
-    </section>
+          <div class="subpage-block">
+            <h2>What I Would Do Differently</h2>
+            <p id="sp-improvement"></p>
+          </div>
+        </div>
 
-    <!-- ===== SOURCES AND ACKNOWLEDGEMENTS ===== -->
-    <section id="sources">
-      <h2>Sources and Acknowledgements</h2>
-      <ul>
-        <li>Course materials: SCST1133 Data Engineering Ecosystem, UTM</li>
-        <li>Tools used: GitHub Pages, Figma (add any others, including AI tools)</li>
-      </ul>
-    </section>
+        <aside class="subpage-sidebar">
+          <img class="subpage-cover" id="sp-cover" src="" alt="">
 
-  </main>
+          <div class="meta-card">
+            <h3>Details</h3>
+            <dl id="sp-meta"></dl>
+          </div>
+
+          <div class="artifact-card" id="sp-artifact">
+            <h3>Artifact &amp; Resources</h3>
+            <p id="sp-artifact-desc"></p>
+            <div class="artifact-actions" id="sp-artifact-actions"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="subpage-nav">
+        <button type="button" class="view-btn" id="prev-work-btn">&larr; Previous Work</button>
+        <button type="button" class="view-btn" id="next-work-btn">Next Work &rarr;</button>
+      </div>
+    </main>
+  </div>
 
   <footer>
     <p>&copy; 2026 Nur Salihah</p>
   </footer>
-  <!-- pop out(pdf) == -->
-<dialog id="pdf-modal">
-  <div class="pdf-bar">
-    <a id="pdf-newtab" href="#" target="_blank">Open in new tab</a>
-    <button class="pdf-close" aria-label="Close">&times;</button>
-  </div>
-  <iframe id="pdf-frame" title="PDF viewer"></iframe>
-</dialog>
 
-<script>
-  const modal = document.getElementById('pdf-modal');
-  const frame = document.getElementById('pdf-frame');
-  const newTab = document.getElementById('pdf-newtab');
+  <!-- ===== POP-OUT PDF MODAL ===== -->
+  <dialog id="pdf-modal">
+    <div class="pdf-bar">
+      <a id="pdf-newtab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+      <button type="button" class="pdf-close" aria-label="Close">&times;</button>
+    </div>
+    <iframe id="pdf-frame" title="PDF viewer"></iframe>
+  </dialog>
 
-  document.querySelectorAll('.pdf-link').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();            // stop from leaving the page
-      frame.src = link.href;
-      newTab.href = link.href;
+  <script>
+    const WORK_ITEMS = [
+      {
+        id: 'industry-talk',
+        title: 'Industry Talk',
+        subtitle: 'Creative Thinking with Dr Zahari Othman (CenT-TI) — 3 November 2026',
+        cover: 'images/industrytalk1.jpg',
+        overview: 'Dr Zahari Othman, Director of the Center for Teaching and Thinking & Innovation (CenT-TI), gave an industry talk on Creative Thinking at N28, BK1. The talk explored how different modes of thinking work and how we can apply them to solve problems and generate new ideas.',
+        reflection: 'The industry talk helped me understand metacognition and cognition, concepts I had heard before but had not deeply examined. I decided to become a more strategic learner by organising my thinking, decision making and evidence seeking to reach my goals. This connects to using GitHub for the first time, where learning to commit and push took steady, step-by-step problem solving.',
+        improvement: 'If I wrote a report again, I would include a concrete example showing how I applied metacognition to overcome a specific technical or study bottleneck.',
+        meta: [
+          { label: 'Speaker', value: 'Dr Zahari Othman (CenT-TI)' },
+          { label: 'Date', value: '3 November 2026' },
+          { label: 'Venue', value: 'N28, BK1, UTM' },
+          { label: 'Focus', value: 'Creative Thinking & Metacognition' }
+        ],
+        artifactDesc: 'Read or download the report written for this industry talk.',
+        actions: [
+          { label: 'Preview Report (PDF)', href: 'artifacts/S03-G2.pdf', isPdf: true }
+        ]
+      },
+      {
+        id: 'lifecycle-video',
+        title: 'Data Engineering Lifecycle Video',
+        subtitle: 'Case Study: Malaysia KKM COVID-19 Open Data Across 5 Stages',
+        cover: 'images/videodatalifecycle.jpg',
+        overview: 'This video presents a case study on how Malaysia’s Ministry of Health (KKM) manages COVID-19 open data across the five stages of the data engineering lifecycle—generation, storage, ingestion, transformation and serving—while safeguarding patient privacy.',
+        reflection: 'For this video, I helped edit the slides and recording to explain the data engineering lifecycle. I used Google Vids for the first time; although unfamiliar at the start, it became straightforward once I learned its workflow. Creating the video clarified how storage, transformation and serving connect into a reliable pipeline.',
+        improvement: 'If I revised the video, I would trace a single sample record step by step through every stage so the lifecycle flow is even easier for viewers to follow.',
+        meta: [
+          { label: 'Case Study', value: 'KKM COVID-19 Open Data' },
+          { label: 'Stages Covered', value: 'Generation to Serving' },
+          { label: 'Tool Used', value: 'Google Vids' },
+          { label: 'Role', value: 'Slide & Recording Editing' }
+        ],
+        artifactDesc: 'Watch the full group case study video on YouTube.',
+        actions: [
+          { label: 'Watch on YouTube', href: 'https://youtu.be/Uq_rxi4bIjA?si=2Z99cj96fUZrN89M', isPdf: false }
+        ]
+      },
+      {
+        id: 'figma-prototype',
+        title: 'Design Thinking and Figma',
+        subtitle: 'Interactive Prototype & User-Centred Design',
+        cover: 'images/project-screenshot.png',
+        overview: 'Add what your design thinking project and Figma prototype are about here.',
+        reflection: 'Add your reflection on your contribution and what you learned from designing the prototype.',
+        improvement: 'Add what you would test, refine, or improve in the next design iteration.',
+        meta: [
+          { label: 'Deliverable', value: 'Figma Prototype' },
+          { label: 'Approach', value: 'Design Thinking' },
+          { label: 'Course', value: 'SCST1133, UTM' }
+        ],
+        artifactDesc: 'Link your interactive Figma prototype here when ready.',
+        actions: [
+          { label: 'Open Figma Prototype', href: '#', isPdf: false }
+        ]
+      },
+      {
+        id: 'industry-visit',
+        title: 'Industry Visit',
+        subtitle: 'Field Observation & Real-World Data Operations',
+        cover: 'images/industry-visit.jpg',
+        overview: 'Add the organisation you visited, the date, and what operations or systems you observed.',
+        reflection: 'Add what stood out to you during the visit and how it connects to data engineering.',
+        improvement: 'Add any questions you wish you had asked or aspects you would explore further.',
+        meta: [
+          { label: 'Organisation', value: 'Add organisation name' },
+          { label: 'Date', value: 'Add visit date' },
+          { label: 'Course', value: 'SCST1133, UTM' }
+        ],
+        artifactDesc: 'Add any notes, slides, or visit report links here.',
+        actions: []
+      }
+    ];
+
+    const portfolioView = document.getElementById('portfolio-view');
+    const subpageView = document.getElementById('subpage-view');
+    const backBtn = document.getElementById('back-to-portfolio');
+    const prevBtn = document.getElementById('prev-work-btn');
+    const nextBtn = document.getElementById('next-work-btn');
+
+    const modal = document.getElementById('pdf-modal');
+    const frame = document.getElementById('pdf-frame');
+    const newTab = document.getElementById('pdf-newtab');
+
+    let currentIndex = -1;
+
+    function openPdfModal(href) {
+      frame.src = href;
+      newTab.href = href;
       modal.showModal();
-    });
-  });
+    }
 
-  document.querySelector('.pdf-close').addEventListener('click', () => modal.close());
-  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); }); // click outside to close
-  modal.addEventListener('close', () => { frame.src = ''; });
-</script>
+    function renderSubpage(index) {
+      if (index < 0 || index >= WORK_ITEMS.length) return;
+      currentIndex = index;
+      const item = WORK_ITEMS[index];
+
+      document.getElementById('sp-title').textContent = item.title;
+      document.getElementById('sp-subtitle').textContent = item.subtitle;
+      document.getElementById('sp-overview').textContent = item.overview;
+      document.getElementById('sp-reflection').textContent = item.reflection;
+      document.getElementById('sp-improvement').textContent = item.improvement;
+
+      const coverEl = document.getElementById('sp-cover');
+      coverEl.src = item.cover;
+      coverEl.alt = item.title;
+
+      const metaEl = document.getElementById('sp-meta');
+      metaEl.innerHTML = item.meta
+        .map(row => `<div><dt>${row.label}</dt><dd>${row.value}</dd></div>`)
+        .join('');
+
+      document.getElementById('sp-artifact-desc').textContent = item.artifactDesc;
+      const actionsEl = document.getElementById('sp-artifact-actions');
+      actionsEl.innerHTML = '';
+
+      if (!item.actions.length) {
+        actionsEl.innerHTML = '<span class="muted-note">No external file attached yet.</span>';
+      } else {
+        item.actions.forEach(act => {
+          if (act.isPdf) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'artifact-btn';
+            btn.textContent = act.label;
+            btn.addEventListener('click', () => openPdfModal(act.href));
+            actionsEl.appendChild(btn);
+          } else {
+            const a = document.createElement('a');
+            a.className = 'artifact-btn';
+            a.href = act.href;
+            a.textContent = act.label;
+            if (act.href !== '#') {
+              a.target = '_blank';
+              a.rel = 'noopener';
+            }
+            actionsEl.appendChild(a);
+          }
+        });
+      }
+
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === WORK_ITEMS.length - 1;
+
+      portfolioView.hidden = true;
+      subpageView.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeSubpage(targetSectionId = 'work') {
+      currentIndex = -1;
+      subpageView.hidden = true;
+      portfolioView.hidden = false;
+
+      if (targetSectionId) {
+        const el = document.getElementById(targetSectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.view-btn[data-work]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = WORK_ITEMS.findIndex(w => w.id === btn.dataset.work);
+        renderSubpage(idx);
+      });
+    });
+
+    document.querySelectorAll('nav a[data-nav]').forEach(link => {
+      link.addEventListener('click', e => {
+        if (!subpageView.hidden) {
+          e.preventDefault();
+          closeSubpage(link.dataset.nav);
+        }
+      });
+    });
+
+    backBtn.addEventListener('click', () => closeSubpage('work'));
+    prevBtn.addEventListener('click', () => renderSubpage(currentIndex - 1));
+    nextBtn.addEventListener('click', () => renderSubpage(currentIndex + 1));
+
+    document.querySelector('.pdf-close').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.close();
+    });
+    modal.addEventListener('close', () => {
+      frame.src = '';
+    });
+  </script>
 </body>
 </html>
